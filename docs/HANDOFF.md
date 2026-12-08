@@ -20,4 +20,5 @@
 **Changes from the template:** `server/readSheets.test.ts` skips its sample-mode GET test when `program.json` uses real sheet IDs, because that test only makes sense in the template.
 
 **Open items**
-- The headline stays at 0% until the first service moves traffic. The 25% target moved from the end of Q1 to Q2 wk 4.
+- Headline (since 2026-12-08): orders tables passing parity, 35 of 41 = 85.4% at Q1 wk 7 (from the status update); earlier weeks are simulated. Write traffic on CockroachDB (0% vs 25%) is a health item. The 25% target moved from the end of Q1 to Q2 wk 4.
+- Tab icon: 🪳 (`public/favicon.svg`).

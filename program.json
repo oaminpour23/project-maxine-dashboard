@@ -36,10 +36,10 @@
     }
   ],
   "headline": {
-    "label": "Tier-0 write traffic on CockroachDB, parity passed",
+    "label": "Orders tables passing parity",
     "unit": "%",
     "direction": "higher",
-    "note": "of Tier-0 writes served by CockroachDB after passing data parity checks"
+    "note": "of orders/checkout tables passing checksums and shadow reads, required before Gate 2"
   },
   "tabs": {
     "optional": [
