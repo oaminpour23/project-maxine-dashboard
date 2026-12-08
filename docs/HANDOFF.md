@@ -6,7 +6,7 @@
 - Repo: https://github.com/oaminpour23/project-maxine-dashboard (public)
 - Data: Google Sheet "Project Maxine dashboard data", https://docs.google.com/spreadsheets/d/1BU4yUYJdc3CZfvgXi9ALwd8C91CINIGJQYz6fxfxZOk/edit (private; shared read-only with the service account)
 - Program doc: https://docs.google.com/document/d/1w_kbWx0aZj1AbOA-uRVmmBdRllpQ7KcAILSmjH6GStQ/edit
-- Vercel: (add after import)
+- Vercel: https://project-maxine-dashboard.vercel.app (Hobby, deploys from `main`; live check 2026-12-08: all tabs match the sheet, Refresh picks up sheet edits, dark mode works)
 
 **Setup**
 - Service account: `tpm-dashboards@general-dashboards-project.iam.gserviceaccount.com`. This is the general account, separate from DataIn.
@@ -20,5 +20,4 @@
 **Changes from the template:** `server/readSheets.test.ts` skips its sample-mode GET test when `program.json` uses real sheet IDs, because that test only makes sense in the template.
 
 **Open items**
-- Import into Vercel, then check the live site.
 - The headline stays at 0% until the first service moves traffic. The 25% target moved from the end of Q1 to Q2 wk 4.
