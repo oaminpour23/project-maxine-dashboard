@@ -13,7 +13,7 @@
 - Vercel needs `GOOGLE_SERVICE_ACCOUNT_EMAIL` and `GOOGLE_PRIVATE_KEY`. Omid pastes them in himself; the key never goes in the repo.
 - Theme: the DoorDash palette (Scarlet `#EB1700`, Cod Gray `#191919`, white). The colors come from Mobbin, not from DoorDash. Status colors were darkened to pass 4.5:1 contrast.
 
-**Sheet tabs:** the five standard tabs, plus `migrations` (service, team, quarter, gate, path, traffic_pct). The `migrations` tab feeds the Migrations summary tab, which groups services by gate.
+**Sheet tabs:** the five standard tabs, plus `migrations` (service, team, quarter, gate, path, parity_pct). The `migrations` tab feeds the Migrations summary tab, which groups services by gate.
 
 **Dark mode:** taken from the template's `feat/dark-mode` branch (2026-12-08). The dark colors are generated: scarlet becomes `#F05140`, and the progress color `#191919` becomes `#8C8C8C`. There's no `themeDark` override.
 
@@ -22,3 +22,5 @@
 **Open items**
 - Headline (since 2026-12-08): Tier-0 tables passing parity across all services, 47 of ~310 = 15.2% at Q1 wk 7, target 25%. Only orders' 35 of 41 comes from the status update; Dasher's 12 tables, the ~310 total and earlier weeks are simulated. Write traffic on CockroachDB (0% vs 25%) is a health item. The 25% target moved from the end of Q1 to Q2 wk 4.
 - Tab icon: 🪳 (`public/favicon.svg`).
+- Migrations tab column is "Parity passed (%)" (Omid's call 2026-12-08): Orders and checkout 15, Dasher assignment 100, the rest 0. Simulated. Write traffic stays 0% on Health.
+- The line under the overall status pill is `statusNote` in `program.json` (from the status update and exec email). Change it there, then redeploy.

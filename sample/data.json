@@ -44,9 +44,9 @@
       ["5", "The migration trap: the long tail drags on", "Medium", "High", "Dedicated, funded team; dated milestones; fate of Aurora decided upfront; teams measured on clusters shut down", "TPM and sponsor", "Open", "no"]
     ],
     "migrations": [
-      ["service", "team", "quarter", "gate", "path", "traffic_pct"],
-      ["Orders and checkout", "Orders", "Q1, moving to Q2", "Before Gate 1", "Hand-run", "0"],
-      ["Dasher assignment", "Dasher", "Q1", "Gate 1 passed", "Hand-run", "0"],
+      ["service", "team", "quarter", "gate", "path", "parity_pct"],
+      ["Orders and checkout", "Orders", "Q1, moving to Q2", "Before Gate 1", "Hand-run", "15"],
+      ["Dasher assignment", "Dasher", "Q1", "Gate 1 passed", "Hand-run", "100"],
       ["Payments", "Payments", "Q2", "Before Gate 1", "Hand-run", "0"],
       ["Merchant", "Merchant", "Q2", "Before Gate 1", "Hand-run", "0"],
       ["Dispatch", "Dispatch", "Q2", "Before Gate 1", "Hand-run", "0"],
