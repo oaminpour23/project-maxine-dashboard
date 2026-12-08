@@ -1,66 +1,63 @@
 {
   "program": {
-    "name": "Project Lighthouse (sample)",
-    "purpose": "Fictional sample program that shows every part of the dashboard: moving customers from an old billing platform to a new one.",
+    "name": "Project Maxine",
+    "purpose": "Move every Tier-0 service's writes from Aurora to CockroachDB, one gated migration at a time, with no data loss and no migration-caused Sev-1s.",
     "data": "simulated",
+    "badge": "Interview case",
     "docs": [
-      { "label": "Program hub (example link)", "url": "https://example.com/program-hub" },
-      { "label": "Kickoff deck (example link)", "url": "https://example.com/kickoff-deck" }
+      { "label": "Tier-0 migration action plan and update (Google Doc)", "url": "https://docs.google.com/document/d/1w_kbWx0aZj1AbOA-uRVmmBdRllpQ7KcAILSmjH6GStQ/edit" }
     ]
   },
   "theme": {
-    "accent": "#9C5218",
-    "accentDark": "#7E4214",
-    "text": "#1D1C1A",
-    "muted": "#4A4640",
-    "line": "#DDD6C8",
-    "panel": "#FBFAF6",
-    "background": "#F4F1EA",
-    "ok": "#2E6B30",
+    "accent": "#EB1700",
+    "accentDark": "#B81200",
+    "text": "#191919",
+    "muted": "#5C5C5C",
+    "line": "#E6E6E6",
+    "panel": "#FFFFFF",
+    "background": "#FFFFFF",
+    "ok": "#1F7A3A",
     "warn": "#8A5200",
-    "bad": "#B3261E"
+    "bad": "#A3001B",
+    "progress": "#191919"
   },
   "sources": [
-    { "label": "Program tracker", "spreadsheetId": "SAMPLE", "tabs": { "workstreams": "workstreams", "milestones": "milestones", "risks": "risks" } },
-    { "label": "Metrics", "spreadsheetId": "SAMPLE", "tabs": { "metric_monthly": "metric_monthly", "health_items": "health_items" } },
-    { "label": "Migration tracker", "spreadsheetId": "SAMPLE", "tabs": { "vendors": "vendors", "cutover": "cutover" } }
+    {
+      "label": "Project Maxine dashboard data",
+      "spreadsheetId": "1BU4yUYJdc3CZfvgXi9ALwd8C91CINIGJQYz6fxfxZOk",
+      "tabs": {
+        "metric_monthly": "metric_monthly",
+        "workstreams": "workstreams",
+        "health_items": "health_items",
+        "milestones": "milestones",
+        "risks": "risks",
+        "migrations": "migrations"
+      }
+    }
   ],
   "headline": {
-    "label": "Customers on the new platform",
+    "label": "Tier-0 write traffic on CockroachDB, parity passed",
     "unit": "%",
     "direction": "higher",
-    "note": "of active customers billed on the new platform"
+    "note": "of Tier-0 writes served by CockroachDB after passing data parity checks"
   },
   "tabs": {
     "optional": [
       {
-        "id": "vendors",
-        "label": "Vendors",
-        "layout": "table",
-        "dataset": "vendors",
-        "intro": "Outside vendors the migration depends on. Flagged rows are reviewed weekly.",
-        "columns": [
-          { "key": "vendor", "label": "Vendor" },
-          { "key": "owner", "label": "Owner" },
-          { "key": "service", "label": "What they provide" },
-          { "key": "renewal", "label": "Renewal" },
-          { "key": "status", "label": "Status", "kind": "pill" }
-        ],
-        "highlight": "flagged"
-      },
-      {
-        "id": "cutover",
-        "label": "Cutover",
+        "id": "migrations",
+        "label": "Migrations",
         "layout": "summary",
-        "dataset": "cutover",
-        "intro": "Customer groups by cutover stage.",
-        "groupBy": "stage",
-        "order": ["Not started", "In progress", "Done"],
+        "dataset": "migrations",
+        "intro": "Tier-0 services by gate. Every service passes Gate 1 (readiness) and Gate 2 (parity) before traffic moves.",
+        "groupBy": "gate",
+        "order": ["Before Gate 1", "Gate 1 passed", "Gate 2 passed", "Done"],
         "columns": [
-          { "key": "cohort", "label": "Customer group" },
-          { "key": "customers", "label": "Customers", "kind": "number" },
-          { "key": "owner", "label": "Owner" },
-          { "key": "stage", "label": "Stage", "kind": "pill" }
+          { "key": "service", "label": "Service" },
+          { "key": "team", "label": "Team" },
+          { "key": "quarter", "label": "Quarter" },
+          { "key": "path", "label": "Path" },
+          { "key": "traffic_pct", "label": "Traffic on CockroachDB (%)", "kind": "number" },
+          { "key": "gate", "label": "Gate", "kind": "pill" }
         ]
       }
     ]

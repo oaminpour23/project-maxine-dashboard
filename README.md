@@ -1,8 +1,8 @@
-# Omid's TPM Dashboard App
+# Project Maxine dashboard
 
-A live program dashboard for technical programs, set up by one file. Each program gets its own copy of this template, its own Google Sheets, and its own free Vercel site. The sheets are the source of truth: change a cell, press **Refresh data**, and the dashboard follows.
+Live program dashboard for **Project Maxine**: moving every Tier-0 service's writes from Aurora to CockroachDB, one gated migration at a time, with no data loss and no migration-caused Sev-1s. It is an interview case. **All data is simulated** and matches the Week 7 of Q1 status update; the page says so.
 
-The sample program in this repo, **Project Lighthouse (sample)**, is fictional. Its data lives in `sample/data.json`, so the app runs with no Google account at all.
+Built from [Omid's TPM Dashboard App](https://github.com/oaminpour23/tpm-dashboard-app) template. Data comes from one private Google Sheet, read by a service account; `sample/data.json` holds the same rows for previews with no key (`SAMPLE_DATA=1 npm run dev`). See `docs/HANDOFF.md`.
 
 ## What every dashboard shows
 

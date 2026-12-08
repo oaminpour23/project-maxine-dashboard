@@ -1,0 +1,22 @@
+# Project Maxine dashboard: handoff
+
+**What it is:** a dashboard for Project Maxine, the Aurora to CockroachDB migration for Tier-0 services. This is a simulated interview case. Every value is made up to match the Week 7 of Q1 status update in the program doc.
+
+**Links**
+- Repo: https://github.com/oaminpour23/project-maxine-dashboard (public)
+- Data: Google Sheet "Project Maxine dashboard data", https://docs.google.com/spreadsheets/d/1BU4yUYJdc3CZfvgXi9ALwd8C91CINIGJQYz6fxfxZOk/edit (private; shared read-only with the service account)
+- Program doc: https://docs.google.com/document/d/1w_kbWx0aZj1AbOA-uRVmmBdRllpQ7KcAILSmjH6GStQ/edit
+- Vercel: (add after import)
+
+**Setup**
+- Service account: `tpm-dashboards@general-dashboards-project.iam.gserviceaccount.com`. This is the general account, separate from DataIn.
+- Vercel needs `GOOGLE_SERVICE_ACCOUNT_EMAIL` and `GOOGLE_PRIVATE_KEY`. Omid pastes them in himself; the key never goes in the repo.
+- Theme: the DoorDash palette (Scarlet `#EB1700`, Cod Gray `#191919`, white). The colors come from Mobbin, not from DoorDash. Status colors were darkened to pass 4.5:1 contrast.
+
+**Sheet tabs:** the five standard tabs, plus `migrations` (service, team, quarter, gate, path, traffic_pct). The `migrations` tab feeds the Migrations summary tab, which groups services by gate.
+
+**Changes from the template:** `server/readSheets.test.ts` skips its sample-mode GET test when `program.json` uses real sheet IDs, because that test only makes sense in the template.
+
+**Open items**
+- Import into Vercel, then check the live site.
+- The headline stays at 0% until the first service moves traffic. The 25% target moved from the end of Q1 to Q2 wk 4.

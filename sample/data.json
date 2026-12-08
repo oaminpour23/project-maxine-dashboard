@@ -1,57 +1,61 @@
 {
-  "note": "Fictional sample data for Project Lighthouse. Same shape the Google Sheets API returns: first row is the column names.",
+  "note": "Simulated data for Project Maxine (interview case), matched to the Week 7 of Q1 status update. Same rows as the Google Sheet 'Project Maxine dashboard data'.",
   "datasets": {
     "metric_monthly": [
       ["month", "value", "target"],
-      ["Mar", "12", "70"], ["Apr", "18", "70"], ["May", "23", "70"], ["Jun", "31", "70"],
-      ["Jul", "38", "70"], ["Aug", "44", "70"], ["Sep", "49", "70"], ["Oct", "55", "70"]
+      ["Q1 wk 1", "0", "25"], ["Q1 wk 2", "0", "25"], ["Q1 wk 3", "0", "25"], ["Q1 wk 4", "0", "25"],
+      ["Q1 wk 5", "0", "25"], ["Q1 wk 6", "0", "25"], ["Q1 wk 7", "0", "25"]
     ],
     "workstreams": [
       ["workstream", "owner", "status", "pct_complete"],
-      ["Billing engine", "Priya N.", "On track", "70"],
-      ["Customer migration", "Sam R.", "At risk", "45"],
-      ["Data and reporting", "Lee K.", "On track", "60"],
-      ["Support readiness", "Ana M.", "Not started", "0"]
+      ["1. Legacy tech debt and migrations", "Domain tech leads", "At risk", "15"],
+      ["2. Platform capabilities", "Database Platform lead", "On track", "35"],
+      ["3. Product innovation dependencies", "Grocery and new verticals Product", "On track", "20"],
+      ["4. Health and operability", "SRE lead", "On track", "30"]
     ],
     "health_items": [
       ["item", "owner", "value", "unit", "target", "direction", "amber_band"],
-      ["Migration success rate", "Sam R.", "99.2", "%", "99", "higher", "0.5"],
-      ["Invoice accuracy", "Priya N.", "99.6", "%", "99.8", "higher", "0.3"],
-      ["Time to recover", "Lee K.", "52", "min", "30", "lower", "10"],
-      ["Support tickets per 1,000 customers", "Ana M.", "3.1", "", "4", "lower", "1"],
-      ["Customer satisfaction", "Ana M.", "", "%", "85", "higher", "3"]
+      ["Aurora headroom, orders cluster at peak", "SRE lead", "30", "%", "25", "higher", "5"],
+      ["Orders tables with parity mismatches", "Orders tech lead", "6", "tables", "0", "lower", "0"],
+      ["Data loss incidents", "SRE lead", "0", "", "0", "lower", "0"],
+      ["Migration-caused Sev-1s", "SRE lead", "0", "", "0", "lower", "0"],
+      ["Orders rollback rehearsals in staging", "Database Platform lead", "2", "", "2", "higher", "0"]
     ],
     "milestones": [
       ["milestone", "date", "owner", "status"],
-      ["New billing engine in production", "Apr 2026", "Priya N.", "Done"],
-      ["First 10% of customers moved", "Jun 2026", "Sam R.", "Done"],
-      ["Reporting moved to new data store", "Sep 2026", "Lee K.", "On track"],
-      ["Half of customers moved", "Nov 2026", "Sam R.", "At risk"],
-      ["Support team trained", "Dec 2026", "Ana M.", "Not started"],
-      ["Old platform switched off", "Mar 2027", "Priya N.", "Not started"]
+      ["Program kickoff", "Q1 wk 2", "TPM", "Done"],
+      ["Migration toolkit v1 shipped", "Q1 wk 5", "Database Platform lead", "Done"],
+      ["Dasher assignment through Gate 1", "Q1 wk 6", "Dasher tech lead", "Done"],
+      ["Decision on 4-week shift of the orders cutover", "Q1 wk 8", "Exec sponsor", "Needs decision"],
+      ["Cockroach Labs schema review", "Q1 wk 8", "Database Platform lead", "On track"],
+      ["Primary-key backfill, first 7 orders tables", "Q1 wk 9", "Database Platform lead", "In progress"],
+      ["25% of Tier-0 writes on CockroachDB", "Q2 wk 4 (moved from end of Q1)", "TPM", "At risk"],
+      ["50% of Tier-0 writes on CockroachDB", "End of Q2", "TPM", "Not started"],
+      ["75% of Tier-0 writes on CockroachDB", "End of Q3", "TPM", "Not started"],
+      ["All Tier-0 services off Aurora; Tier-0 clusters shut down", "End of Q4", "TPM", "Not started"]
     ],
     "risks": [
       ["rank", "risk", "likelihood", "impact", "mitigation", "owner", "status", "top3"],
-      ["1", "Large customers ask to delay their move", "High", "High", "Offer test runs on a copy of their account", "Sam R.", "Open", "yes"],
-      ["2", "Invoice totals differ between old and new platform", "Medium", "High", "Compare every invoice for two cycles before cutover", "Priya N.", "Open", "yes"],
-      ["3", "Recovery after failures takes too long", "Medium", "Medium", "Practice recovery drills every two weeks", "Lee K.", "Open", "yes"],
-      ["4", "Payment vendor contract renews before switch-off", "Low", "Medium", "Negotiate a short renewal", "Ana M.", "Watch", "no"],
-      ["5", "Support team not ready at launch", "Medium", "Medium", "Train in two waves", "Ana M.", "Open", "no"],
-      ["6", "Reporting gaps during the move", "Low", "Low", "Run old and new reports side by side", "Lee K.", "Closed", "no"]
+      ["1", "Data parity on orders/checkout: 14 tables have no primary key, and price and timestamp columns lose precision", "High", "High", "Backfill primary keys and normalize precision (2 weeks), then 2 clean weeks of checksums and shadow reads before Gate 2; Cockroach Labs review in week 8", "Database Platform lead", "Open", "yes"],
+      ["2", "Data integrity: a wrong order or payment record goes unnoticed", "Medium", "High", "Parity testing on live traffic; any checksum mismatch blocks the gate; reverse replication keeps Aurora as a fallback", "SRE lead", "Open", "yes"],
+      ["3", "Performance regression: distributed writes and retries add latency", "Medium", "High", "Load test at 5x peak per service; retry logic as a hard gate; stepped traffic ramp with rollback triggers", "Database Platform lead", "Open", "yes"],
+      ["4", "Team resourcing and priority: no team can be forced to migrate", "Medium", "Medium", "Platform and automation do the heavy lifting; show each team its headroom; teams pick their slot; holdouts escalate to the sponsor", "TPM", "Open", "no"],
+      ["5", "The migration trap: the long tail drags on", "Medium", "High", "Dedicated, funded team; dated milestones; fate of Aurora decided upfront; teams measured on clusters shut down", "TPM and sponsor", "Open", "no"]
     ],
-    "vendors": [
-      ["vendor", "owner", "service", "renewal", "status", "flagged"],
-      ["Example Payments Co.", "Ana M.", "Card processing", "Jan 2027", "At risk", "yes"],
-      ["Sample Tax Data Inc.", "Priya N.", "Sales tax rates", "Jun 2027", "On track", "no"],
-      ["Demo Mail Ltd.", "Lee K.", "Invoice emails", "Sep 2027", "On track", "no"]
-    ],
-    "cutover": [
-      ["cohort", "customers", "owner", "stage"],
-      ["Pilot customers", "120", "Sam R.", "Done"],
-      ["Small business, wave 1", "2400", "Sam R.", "Done"],
-      ["Small business, wave 2", "3100", "Sam R.", "In progress"],
-      ["Mid-size", "900", "Lee K.", "In progress"],
-      ["Enterprise", "150", "Priya N.", "Not started"]
+    "migrations": [
+      ["service", "team", "quarter", "gate", "path", "traffic_pct"],
+      ["Orders and checkout", "Orders", "Q1, moving to Q2", "Before Gate 1", "Hand-run", "0"],
+      ["Dasher assignment", "Dasher", "Q1", "Gate 1 passed", "Hand-run", "0"],
+      ["Payments", "Payments", "Q2", "Before Gate 1", "Hand-run", "0"],
+      ["Merchant", "Merchant", "Q2", "Before Gate 1", "Hand-run", "0"],
+      ["Dispatch", "Dispatch", "Q2", "Before Gate 1", "Hand-run", "0"],
+      ["Identity", "Identity", "Q3", "Before Gate 1", "Automated pipeline", "0"],
+      ["Grocery and retail orders", "Grocery and retail", "Q3", "Before Gate 1", "Hand-run", "0"],
+      ["Dasher payouts", "Dasher", "Q3", "Before Gate 1", "Automated pipeline", "0"],
+      ["Merchant menus", "Merchant", "Q3", "Before Gate 1", "Automated pipeline", "0"],
+      ["Promotions", "Consumer growth", "Q4", "Before Gate 1", "Automated pipeline", "0"],
+      ["Delivery tracking", "Logistics", "Q4", "Before Gate 1", "Automated pipeline", "0"],
+      ["Ratings", "Consumer", "Q4", "Before Gate 1", "Automated pipeline", "0"]
     ]
   }
 }
