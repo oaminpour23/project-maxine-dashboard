@@ -36,10 +36,10 @@
     }
   ],
   "headline": {
-    "label": "Orders tables passing parity",
+    "label": "Tier-0 tables passing parity",
     "unit": "%",
     "direction": "higher",
-    "note": "of orders/checkout tables passing checksums and shadow reads, required before Gate 2"
+    "note": "of tables across all Tier-0 services passing checksums and shadow reads"
   },
   "tabs": {
     "optional": [

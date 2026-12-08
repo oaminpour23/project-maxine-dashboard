@@ -1,10 +1,10 @@
 {
-  "note": "Simulated data for Project Maxine (interview case), matched to the Week 7 of Q1 status update (35 of 41 orders tables passing parity; earlier weeks simulated). Same rows as the Google Sheet 'Project Maxine dashboard data'.",
+  "note": "Simulated data for Project Maxine (interview case), matched to the Week 7 of Q1 status update (headline: 47 of ~310 Tier-0 tables passing parity = 35 orders + 12 Dasher assignment; only the orders 35 of 41 comes from the update, the rest is simulated). Same rows as the Google Sheet 'Project Maxine dashboard data'.",
   "datasets": {
     "metric_monthly": [
       ["month", "value", "target"],
-      ["Q1 wk 1", "0", "100"], ["Q1 wk 2", "0", "100"], ["Q1 wk 3", "19.5", "100"], ["Q1 wk 4", "46.3", "100"],
-      ["Q1 wk 5", "68.3", "100"], ["Q1 wk 6", "80.5", "100"], ["Q1 wk 7", "85.4", "100"]
+      ["Q1 wk 1", "0", "25"], ["Q1 wk 2", "0", "25"], ["Q1 wk 3", "2.6", "25"], ["Q1 wk 4", "6.1", "25"],
+      ["Q1 wk 5", "10.3", "25"], ["Q1 wk 6", "13.5", "25"], ["Q1 wk 7", "15.2", "25"]
     ],
     "workstreams": [
       ["workstream", "owner", "status", "pct_complete"],

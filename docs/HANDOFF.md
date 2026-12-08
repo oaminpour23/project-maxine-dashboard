@@ -20,5 +20,5 @@
 **Changes from the template:** `server/readSheets.test.ts` skips its sample-mode GET test when `program.json` uses real sheet IDs, because that test only makes sense in the template.
 
 **Open items**
-- Headline (since 2026-12-08): orders tables passing parity, 35 of 41 = 85.4% at Q1 wk 7 (from the status update); earlier weeks are simulated. Write traffic on CockroachDB (0% vs 25%) is a health item. The 25% target moved from the end of Q1 to Q2 wk 4.
+- Headline (since 2026-12-08): Tier-0 tables passing parity across all services, 47 of ~310 = 15.2% at Q1 wk 7, target 25%. Only orders' 35 of 41 comes from the status update; Dasher's 12 tables, the ~310 total and earlier weeks are simulated. Write traffic on CockroachDB (0% vs 25%) is a health item. The 25% target moved from the end of Q1 to Q2 wk 4.
 - Tab icon: 🪳 (`public/favicon.svg`).
