@@ -15,6 +15,8 @@
 
 **Sheet tabs:** the five standard tabs, plus `migrations` (service, team, quarter, gate, path, traffic_pct). The `migrations` tab feeds the Migrations summary tab, which groups services by gate.
 
+**Dark mode:** taken from the template's `feat/dark-mode` branch (2026-12-08). The dark colors are generated: scarlet becomes `#F05140`, and the progress color `#191919` becomes `#8C8C8C`. There's no `themeDark` override.
+
 **Changes from the template:** `server/readSheets.test.ts` skips its sample-mode GET test when `program.json` uses real sheet IDs, because that test only makes sense in the template.
 
 **Open items**
